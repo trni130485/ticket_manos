@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Ticket</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: #111;
+      font-family: "Roboto Condensed", Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 390px;
+      height: 100vh;
+      background: #064bd2;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    
+
+    
+
+    .fixed-ticket-top {
+      position: fixed;
+      
+      left: 50%;
+      transform: translateX(-50%);
+
+      width: 390px;
+      z-index: 1500;
+
+      background: #f4f2ed;
+    }
+
+    .header {
+      height: 54px;
+      background: #ffffff;
+      color: #333;
+
+      display: grid;
+      grid-template-columns: 48px 1fr 85px;
+      align-items: center;
+
+      padding: 0 14px;
+
+      border-bottom: none;
+    }
+
+    .back {
+      font-size: 34px;
+      font-weight: 200;
+      line-height: 1;
+    }
+
+    .title {
+      text-align: center;
+      
+      color: #6c625f;
+      margin-left: 35px;
+      margin-top: 5px;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 18px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .zoom {
+      font-size: 24px;
+      transform: rotate(-15deg);
+    }
+
+    .qr-section {
+      background: #ffffff;
+      height: 235px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: end;
+
+      padding: 28px 0 14px;
+      color: #222;
+      position: relative;
+
+      border: none;
+    }
+
+    .qr-box {
+      width: 150px;
+      height: 150px;
+      background: white;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      margin-bottom: 26px;
+    }
+
+    .qr-box img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-number {
+      color: #222;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .ticket-body {
+      background: #064bd2;
+      padding: 16px 18px 34px;
+      min-height: 620px;
+
+      margin-top: 295px;
+    }
+
+    .field {
+      border-bottom: 1.5px solid rgba(255,255,255,0.85);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .label {
+      color: rgba(252, 252, 252, 0.7);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.1px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .value {
+      color: white;
+      font-size: 31px;
+      line-height: 1.18;
+      font-weight: 400;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .value.small {
+      font-size: 28px;
+    }
+
+    .seat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 60px;
+  align-items: start;
+}
+
+    .seat-item {
+      text-align: left;
+    }
+
+    .seat-item .label {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .seat-value {
+      color: white;
+      font-size: 31px;
+      line-height: 1.1;
+      font-weight: 400;
+      letter-spacing: 0.1px;
+    }
+
+    @media (max-width: 430px) {
+      .phone,
+      .status-bar,
+      .fixed-ticket-top {
+        width: 100vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="phone">
+   
+     
+    <div class="fixed-ticket-top">
+      <header class="header">
+        <div class="back">‹</div>
+        <div class="title">Εισιτήριο</div>
+        <div class="header-actions">
+          <div class="zoom">⌕</div>
+          <div>⋮</div>
+        </div>
+      </header>
+
+      <section class="qr-section">
+        <div class="qr-box">
+          <img src="qr-ticket.jpg" alt="Sample QR Code">
+        </div>
+
+        <div class="qr-number">45905094-0</div>
+      </section>
+    </div>
+
+    <section class="ticket-body">
+      <div class="field">
+        <div class="label">Κάτοχος Εισιτηρίου</div>
+        <div class="value">ΕΜΜΑΝΟΥΗΛ ΓΕΩΡΓΙΟΥ</div>
+      </div>
+
+      <div class="field">
+        <div class="label">Κωδικός Εισιτηρίου</div>
+        <div class="value">125554811543</div>
+      </div>
+
+      <div class="field">
+        <div class="label">Εκδήλωση</div>
+        <div class="value small">
+          ΚΑΕ ΠΑΝΑΘΗΝΑΪΚΟΣ<br>
+          AKTOR ΕΙΣΙΤΗΡΙΑ<br>
+          ΔΙΑΡΚΕΙΑΣ 2025-2026
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label">Ισχύς Μέχρι</div>
+        <div class="value">01/06/2026</div>
+      </div>
+
+      <div class="field">
+        <div class="label">ΓΗΠΕΔΟ</div>
+        <div class="value">TELEKOM CENTER ATHENS</div>
+      </div>
+
+      <div class="seat-row field">
+  <div class="seat-item">
+    <div class="label">Θύρα</div>
+    <div class="seat-value">13</div>
+  </div>
+
+  <div class="seat-item">
+    <div class="label">Τμήμα</div>
+    <div class="seat-value">13</div>
+  </div>
+
+  <div class="seat-item">
+    <div class="label">Σειρά</div>
+    <div class="seat-value">22</div>
+  </div>
+
+  <div class="seat-item">
+    <div class="label">Θέση</div>
+    <div class="seat-value">43</div>
+  </div>
+
+</div>
+
+<div class="field">
+        <div class="label">ΤΥΠΟΣ ΕΙΣΙΤΗΡΙΟΥ</div>
+        <div class="value">ΔΙΑΡΚΕΙΑΣ</div>
+      </div>
+
+
+    </section>
+  </main>
+</body>
+</html>
